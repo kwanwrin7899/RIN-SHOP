@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CODEHUB ร้านขายโค้ดเกมและ Game Key ราคาพิเศษ" />
+  <title>CODEHUB - ร้านขายโค้ดเกม</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --background: #0b0f19;
+      --surface: #121827;
+      --border: #202a40;
+      --muted: #aab3c5;
+      --primary: #7c5cff;
+      --primary-hover: #6847ed;
+      --accent: #00e5a8;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #20283a;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .logo span,
+    .hero h1 span {
+      color: #00e5ff;
+    }
+
+    .cart,
+    .buy {
+      border: 0;
+      color: white;
+      background: var(--primary);
+      font-weight: bold;
+    }
+
+    .cart {
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+
+    .cart:hover,
+    .buy:hover {
+      background: var(--primary-hover);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: auto;
+      padding: 80px 20px 55px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 75px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .search {
+      width: min(600px, 100%);
+      padding: 16px 20px;
+      border: 1px solid #2a344b;
+      border-radius: 14px;
+      outline: none;
+      background: var(--surface);
+      color: white;
+      font-size: 16px;
+    }
+
+    .search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, .2);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(124, 92, 255, .15);
+    }
+
+    .game-image {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1c2450, #361b53);
+      font-size: 48px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #242d44;
+      color: #9faeff;
+      font-size: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      min-height: 34px;
+      margin-bottom: 15px;
+      color: #8993a8;
+      font-size: 14px;
+    }
+
+    .price {
+      margin-bottom: 15px;
+      color: var(--accent);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .buy {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 30px 20px;
+      border-top: 1px solid #20283a;
+      color: #737d91;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, .7);
+    }
+
+    .modal.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(450px, 100%);
+      max-height: min(620px, 90vh);
+      overflow: auto;
+      padding: 25px;
+      border: 1px solid #303b56;
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .modal-box h2 {
+      margin-bottom: 15px;
+    }
+
+    .modal-box p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #29334a;
+    }
+
+    .cart-total {
+      margin: 15px 0 20px;
+      color: var(--accent) !important;
+      font-size: 20px;
+    }
+
+    .close {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #252e42;
+      color: white;
+    }
+
+    .close:hover {
+      background: #303b56;
+    }
+
+    @media (max-width: 480px) {
+      .nav {
+        padding: 14px 16px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .cart {
+        padding: 9px 12px;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <div class="logo">CODE<span>HUB</span></div>
+      <button class="cart" type="button" onclick="showCart()" aria-label="เปิดตะกร้าสินค้า">
+        🛒 ตะกร้า (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ซื้อ <span>Game Code</span><br />ง่ายและรวดเร็ว</h1>
+    <p>รวมโค้ดเกมและ Game Key ราคาพิเศษ พร้อมระบบสั่งซื้อที่ใช้งานง่าย</p>
+    <input class="search" id="search" type="search" placeholder="🔍 ค้นหาเกม..." oninput="searchProducts()" aria-label="ค้นหาสินค้า" />
+  </section>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>🔥 สินค้าแนะนำ</h2>
+    </div>
+
+    <div class="products" id="products">
+      <div class="card" data-name="Minecraft">
+        <div class="game-image" aria-hidden="true">⛏️</div>
+        <div class="card-body">
+          <span class="tag">PC</span>
+          <h3>Minecraft</h3>
+          <p>Java Edition Game Code</p>
+          <div class="price">฿599</div>
+          <button class="buy" type="button" onclick="addCart('Minecraft', 599)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Steam Wallet">
+        <div class="game-image" aria-hidden="true">🎮</div>
+        <div class="card-body">
+          <span class="tag">Steam</span>
+          <h3>Steam Wallet</h3>
+          <p>เติมเงิน Steam Wallet</p>
+          <div class="price">฿300</div>
+          <button class="buy" type="button" onclick="addCart('Steam Wallet', 300)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Roblox Gift Card">
+        <div class="game-image" aria-hidden="true">🟥</div>
+        <div class="card-body">
+          <span class="tag">Roblox</span>
+          <h3>Roblox Gift Card</h3>
+          <p>Robux / Gift Card Code</p>
+          <div class="price">฿250</div>
+          <button class="buy" type="button" onclick="addCart('Roblox Gift Card', 250)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="EA SPORTS FC">
+        <div class="game-image" aria-hidden="true">⚽</div>
+        <div class="card-body">
+          <span class="tag">EA</span>
+          <h3>EA SPORTS FC</h3>
+          <p>PC Game Key</p>
+          <div class="price">฿899</div>
+          <button class="buy" type="button" onclick="addCart('EA SPORTS FC', 899)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="Valorant Points">
+        <div class="game-image" aria-hidden="true">🔫</div>
+        <div class="card-body">
+          <span class="tag">Riot</span>
+          <h3>Valorant Points</h3>
+          <p>เติม VP สำหรับ Valorant</p>
+          <div class="price">฿450</div>
+          <button class="buy" type="button" onclick="addCart('Valorant Points', 450)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+
+      <div class="card" data-name="PlayStation Gift Card">
+        <div class="game-image" aria-hidden="true">🎮</div>
+        <div class="card-body">
+          <span class="tag">PSN</span>
+          <h3>PlayStation Gift Card</h3>
+          <p>PSN Wallet Code</p>
+          <div class="price">฿500</div>
+          <button class="buy" type="button" onclick="addCart('PlayStation Gift Card', 500)">เพิ่มลงตะกร้า</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 CODEHUB - Game Code Store</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+      <h2 id="cartTitle">🛒 ตะกร้าสินค้า</h2>
+      <div id="cartItems"></div>
+      <button class="buy" type="button" onclick="checkout()">ดำเนินการสั่งซื้อ</button>
+      <br /><br />
+      <button class="close" type="button" onclick="closeModal()">ปิด</button>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+
+    function addCart(name, price) {
+      cart.push({ name, price });
+      document.getElementById('cartCount').textContent = cart.length;
+      alert('เพิ่ม ' + name + ' ลงตะกร้าแล้ว!');
+    }
+
+    function showCart() {
+      const items = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        items.innerHTML = '<p>ยังไม่มีสินค้าในตะกร้า</p>';
+      } else {
+        let total = 0;
+        items.innerHTML = cart.map(item => {
+          total += item.price;
+          return '<div class="cart-row"><span>' + item.name + '</span><span>฿' + item.price + '</span></div>';
+        }).join('') + '<p class="cart-total">รวมทั้งหมด: ฿' + total + '</p>';
+      }
+
+      document.getElementById('modal').classList.add('is-open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('is-open');
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target === event.currentTarget) closeModal();
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('กรุณาเลือกสินค้าก่อน');
+        return;
+      }
+
+      alert('ระบบสั่งซื้อเป็นตัวอย่าง\n\nหากต้องการขายจริง ให้เชื่อมต่อระบบชำระเงินและระบบส่ง Game Code หลังชำระเงิน');
+    }
+
+    function searchProducts() {
+      const keyword = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.dataset.name.toLowerCase().includes(keyword) ? '' : 'none';
+      });
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
